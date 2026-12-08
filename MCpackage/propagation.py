@@ -8,9 +8,11 @@ def propagate(
     n_samples: int
 ) -> np.ndarray:
     """
+    Description:
+    ----------
     Propagate uncertain inputs through a function using Monte Carlo sampling.
 
-    Parameters
+    Args:    
     ----------
     rng : np.random.Generator
         Random number generator used to draw samples.
@@ -22,10 +24,24 @@ def propagate(
     n_samples : int
         Number of Monte Carlo samples to generate.
 
-    Returns
-    -------
+    Returns:
+    ----------
     np.ndarray
         The propagated values of func for all generated samples.
+
+        
+    Raises:
+    ----------
+    ValueError - If an unknown distribution is given
+
+    Example:
+    ----------
+    >>> rng = np.random.default_rng(seed=42)
+    >>> inputs = [("normal", 0, 1), ("poisson", 5)]
+    >>> def my_func(x, y):
+    >>>     return x + y
+    >>> results = propagate(rng, inputs, my_func, n_samples=1000)
+    >>> returns an array of 1000 samples of the sum of a normal and a poisson random variable.
     """
 
     # Store the random samples for each input here
