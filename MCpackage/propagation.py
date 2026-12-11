@@ -18,7 +18,7 @@ def propagate(
         Random number generator used to draw samples.
     inputs : list of tuples
         Describes each input and its probability distribution.
-        Supported types are constant, normal, poisson and empirical.
+        Supported types are constant, normal, poisson, empirical and uniform.
     func : Callable
         Function that takes the sampled inputs as arguments.
     n_samples : int
@@ -72,6 +72,11 @@ def propagate(
         elif distribution == "bootstrap":
             observations = input_spec[1]
             samples = rng.choice(observations, n_samples, replace=True)
+        
+        elif distribution == "uniform":
+            low = input_spec[1]
+            high = input_spec[2]
+            sample = rng.uniform(low, high, n_samples)
 
         else:
             raise ValueError(f"Unknown distribution: {distribution}")
