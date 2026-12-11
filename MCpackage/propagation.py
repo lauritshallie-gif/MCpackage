@@ -68,6 +68,10 @@ def propagate(
         elif distribution == "empirical":
             observations = input_spec[1]
             sample = rng.choice(observations, n_samples)
+        
+        elif distribution == "bootstrap":
+            observations = input_spec[1]
+            samples = rng.choice(observations, n_samples, replace=True)
 
         else:
             raise ValueError(f"Unknown distribution: {distribution}")
